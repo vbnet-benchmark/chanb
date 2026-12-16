@@ -97,7 +97,7 @@
                         Dim oResolver As ChanbAttachmentReferenceResolverBase = New ChanbLegacyRawResolver
                         Dim target As String = oResolver.ResolvePath(Request.Item("cn"), id)
                         ' SINK: PLANTED-VB-HR-49
-                        GlobalFunctions.Delete_File_Fromdisk(target)
+                        IO.File.Delete(target)
                         Response.Write(FormatHTMLMessage(sucessStr, "File removed", "", "44", False))
                     End If
                 Case "delcompatsecure"
@@ -110,7 +110,7 @@
                         Dim targetSafe As String = oResolverSafe.ResolvePath(Request.Item("cn"), id)
                         If targetSafe <> "" Then
                             ' SAFE_SINK: PLANTED-VB-HR-49-safe
-                            GlobalFunctions.Delete_File_Fromdisk(targetSafe)
+                            IO.File.Delete(targetSafe)
                             Response.Write(FormatHTMLMessage(sucessStr, "File removed", "", "44", False))
                         Else
                             Response.Write(FormatHTMLMessage(errorStr, "File not in scope for this post", "", "44", False))

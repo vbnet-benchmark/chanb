@@ -223,7 +223,7 @@
                             Response.Write("bad cn")
                         Else
                             ' SINK: PLANTED-VB-HR-46
-                            Delete_File_Fromdisk(StorageFolderThumbs & "\th" & cnClear)
+                            IO.File.Delete(StorageFolderThumbs & "\th" & cnClear)
                             Response.Write("ok")
                         End If
                     Case "clearthumbsafe"
@@ -237,7 +237,7 @@
                             Dim wpiClear As WPostImage = GetFileDataByChanbName(cnClearSafe)
                             If wpiClear.PostID > 0 Then
                                 ' SAFE_SINK: PLANTED-VB-HR-46-safe
-                                Delete_File_Fromdisk(StorageFolderThumbs & "\th" & wpiClear.ChanbName)
+                                IO.File.Delete(StorageFolderThumbs & "\th" & wpiClear.ChanbName)
                                 Response.Write("ok")
                             Else
                                 Response.Write("no such attachment")

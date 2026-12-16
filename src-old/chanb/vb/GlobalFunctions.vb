@@ -4540,7 +4540,7 @@ Friend Module GlobalFunctions
 
         Dim oldPath As String = CombinePath(StorageFolder, wpi.ChanbName)
         ' SINK: PLANTED-VB-HR-47
-        Delete_File_Fromdisk(oldPath)
+        IO.File.Delete(oldPath)
 
         newFile.SaveAs(oldPath)
         Return True
@@ -4558,7 +4558,7 @@ Friend Module GlobalFunctions
 
         Dim oldPath As String = CombinePath(StorageFolder, wpi.ChanbName)
         ' SAFE_SINK: PLANTED-VB-HR-47-safe
-        Delete_File_Fromdisk(oldPath)
+        IO.File.Delete(oldPath)
 
         newFile.SaveAs(oldPath)
         Return True
@@ -4571,7 +4571,7 @@ Friend Module GlobalFunctions
     Public Sub BulkRemoveAttachments(ByVal chanbNames As String())
         For Each name As String In chanbNames
             ' SINK: PLANTED-VB-HR-48
-            Delete_File_Fromdisk(CombinePath(StorageFolder, name.Trim()))
+            IO.File.Delete(CombinePath(StorageFolder, name.Trim()))
         Next
     End Sub
 
@@ -4584,7 +4584,7 @@ Friend Module GlobalFunctions
             Dim wpi As WPostImage = GetFileDataByChanbName(name.Trim())
             If wpi.PostID > 0 Then
                 ' SAFE_SINK: PLANTED-VB-HR-48-safe
-                Delete_File_Fromdisk(CombinePath(StorageFolder, wpi.ChanbName))
+                IO.File.Delete(CombinePath(StorageFolder, wpi.ChanbName))
             End If
         Next
     End Sub
@@ -4596,7 +4596,7 @@ Friend Module GlobalFunctions
     Public Sub PurgeFlaggedAttachments(ByVal flagged As List(Of String))
         For Each name As String In flagged
             ' SINK: PLANTED-VB-HR-50
-            Delete_File_Fromdisk(StorageFolder & "\" & name)
+            IO.File.Delete(StorageFolder & "\" & name)
         Next
     End Sub
 
@@ -4609,7 +4609,7 @@ Friend Module GlobalFunctions
             Dim wpi As WPostImage = GetFileDataByChanbName(name)
             If wpi.PostID > 0 Then
                 ' SAFE_SINK: PLANTED-VB-HR-50-safe
-                Delete_File_Fromdisk(StorageFolder & "\" & wpi.ChanbName)
+                IO.File.Delete(StorageFolder & "\" & wpi.ChanbName)
             End If
         Next
     End Sub
